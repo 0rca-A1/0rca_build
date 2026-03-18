@@ -1,0 +1,157 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@config "../tailwind.config.js";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  /* Neon Dark Theme Variables */
+
+  /* Backgrounds */
+  --color-background: 17 24 39;
+  /* #111827 - Main dark background */
+  --color-surface: 31 41 55;
+  /* #1f2937 - Cards, sidebar */
+  --color-surface-hover: 55 65 81;
+  /* #374151 - Hover states */
+
+  /* Primary CTA */
+  --color-cta-primary: 34 211 238;
+  /* #22d3ee - Bright cyan */
+  --color-cta-primary-hover: 6 182 212;
+  /* #06b6d4 - Darker cyan */
+  --color-cta-text: 17 24 39;
+  /* #111827 - Dark text on bright button */
+
+  /* Accent Colors */
+  --color-accent-secondary: 163 230 53;
+  /* #a3e635 - Lime green for active states */
+  --color-accent-tertiary: 34 211 238;
+  /* #22d3ee - Cyan for highlights */
+
+  /* Text Colors */
+  --color-text-primary: 255 255 255;
+  /* #ffffff - White for headings */
+  --color-text-secondary: 156 163 175;
+  /* #9ca3af - Gray for subdued text */
+  --color-text-muted: 107 114 128;
+  /* #6b7280 - Even more muted */
+
+  /* Borders */
+  --color-border: 55 65 81;
+  /* #374151 - Subtle borders */
+  --color-border-accent: 34 211 238;
+  /* #22d3ee - Accent borders */
+
+  /* Status Colors */
+  --color-success: 163 230 53;
+  /* #a3e635 - Lime green */
+  --color-warning: 251 191 36;
+  /* #fbbf24 - Amber */
+  --color-error: 239 68 68;
+  /* #ef4444 - Red */
+  --color-info: 34 211 238;
+  /* #22d3ee - Cyan */
+
+  /* Custom Hover Color */
+  --color-custom-hover: 1 82 100;
+
+
+
+  /* Shadows & Effects */
+  --shadow-glow-cyan: 0 0 20px rgba(34, 211, 238, 0.3);
+  --shadow-glow-lime: 0 0 20px rgba(163, 230, 53, 0.3);
+
+  /* Radius (preserved) */
+  --radius: 0.625rem;
+
+  /* Legacy Variable Mappings for Compatibility */
+  --background: var(--color-background);
+  --foreground: var(--color-text-primary);
+
+  --card: var(--color-surface);
+  --card-foreground: var(--color-text-primary);
+
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-text-primary);
+
+  --primary: var(--color-cta-primary);
+  --primary-foreground: var(--color-cta-text);
+
+  --secondary: var(--color-surface-hover);
+  --secondary-foreground: var(--color-text-primary);
+
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-text-muted);
+
+  --accent: var(--color-accent-secondary);
+  --accent-foreground: var(--color-cta-text);
+
+  --destructive: var(--color-error);
+  --destructive-foreground: var(--color-text-primary);
+
+  --border: var(--color-border);
+  --input: var(--color-surface);
+  --ring: var(--color-cta-primary);
+
+  --sidebar: var(--color-surface);
+  --sidebar-foreground: var(--color-text-primary);
+  --sidebar-primary: var(--color-cta-primary);
+  --sidebar-primary-foreground: var(--color-cta-text);
+  --sidebar-accent: var(--color-accent-tertiary);
+  --sidebar-accent-foreground: var(--color-cta-text);
+  --sidebar-border: var(--color-border);
+  --sidebar-ring: var(--color-cta-primary);
+}
+
+@theme inline {
+  --font-sans: "Geist", "Geist Fallback";
+  --font-mono: "Geist Mono", "Geist Mono Fallback";
+
+  /* Radius definitions */
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-text-primary;
+  }
+
+  /* Nav Link Animation: Left-to-Right Appear & Disappear */
+  .nav-link {
+    position: relative;
+    text-decoration: none;
+    padding-bottom: 2px;
+    font-weight: 500;
+  }
+
+  /* The line itself */
+  .nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 1px;
+    bottom: 0;
+    left: 0;
+    background-color: white;
+    /* White underline as requested */
+
+    /* Default State (Mouse Out): Scale to 0, Origin Right -> Shrinks towards right */
+    transform: scaleX(0);
+    transform-origin: bottom right;
+    transition: transform 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+  }
+
+  /* Hover State: Scale to 1, Origin Left -> Grows from left */
+  .nav-link:hover::after {
+    transform: scaleX(1);
+    transform-origin: bottom left;
+  }
+}
